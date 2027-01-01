@@ -499,6 +499,30 @@ function loadWallpaper(){
     img.onerror = () => startDynamicGradientWallpaper();
   }
 }
+// 显示设置：从 localStorage 重新应用（供 Settings-Display.html 的 refreshDisplay 消息调用）
+function refreshDisplayFromStorage(){
+  const b = localStorage.getItem("brightnessValue");
+  if(b !== null) setBrightness(b);
+  loadWallpaper();
+  state.dark = (localStorage.getItem("darkTheme") === "true");
+  if(state.dark){
+    document.body.classList.remove("light-theme");
+  }else{
+    document.body.classList.add("light-theme");
+  }
+  const sb = document.getElementById("statusBar");
+  if(sb) sb.style.background = state.dark ? "#000" : "";
+  setBtn("btnTheme", state.dark);
+  settingState.autoBright = (localStorage.getItem("autoBright") === "true");
+  settingState.grayScale = (localStorage.getItem("grayScale") === "true");
+  settingState.eyeCare = (localStorage.getItem("eyeCare") === "true");
+  settingState.screenTimeout = localStorage.getItem("screenTimeout") || "30";
+  settingState.fontSize = localStorage.getItem("fontSize") || "100";
+  document.body.style.filter = settingState.grayScale
+    ? (settingState.eyeCare ? "grayscale(100%) sepia(0.45)" : "grayscale(100%)")
+    : (settingState.eyeCare ? "sepia(0.45)" : "");
+  document.body.style.fontSize = (parseInt(settingState.fontSize) * 0.16) + "px";
+}
 // 快捷开关
 let state = {
   wifi:false, bluetooth:false, airplane:false, flash:false,
@@ -839,6 +863,8 @@ function closeAppStore(){
   w.style.display = "none";
   f.src = "";
   clearActivityStack();
+  // 子页（如 Settings-Display.html）改过显示设置，回到桌面时同步一次
+  refreshDisplayFromStorage();
 }
 // 消息监听
 window.addEventListener("message", evt => {
@@ -853,6 +879,7 @@ window.addEventListener("message", evt => {
       renderDesktopApps();
     }
     if(msg.type === "backPage") closeAppStore();
+    if(msg.type === "refreshDisplay") refreshDisplayFromStorage();
     if(msg.type === "closePage") {
       // 来自商店关闭，携带 appIndex
       console.log("商店页面关闭，点击的应用下标:", msg.appIndex);

@@ -1,0 +1,587 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <title>显示</title>
+    <style>
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scrollbar-width: thin;
+        }
+        body {
+            background: linear-gradient(135deg, #050020 0%, #100035 50%, #001030 100%);
+            min-height: 100vh;
+            color:#f0f0f0;
+            font-family:system-ui,-apple-system,sans-serif;
+            padding-top:56px;
+        }
+        .appbar-fixed{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:56px;
+            background: linear-gradient(90deg, #7928ca, #ff0080, #00c6ff);
+            box-shadow: 0 0 18px #ff008077, 0 0 35px #00c6ff55;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:0 12px;
+            z-index:10;
+        }
+        .back-btn{
+            width:40px;
+            height:40px;
+            border-radius:50%;
+            background:rgba(255,255,255,0.12);
+            border:none;
+            color:#fff;
+            font-size:20px;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .title-text{
+            color:#fff;
+            text-shadow: 0 0 10px #ffffff99;
+            font-weight:600;
+            font-size:19px;
+        }
+        .wrap{
+            max-width:640px;
+            margin:16px auto 26px;
+            padding:0 10px;
+        }
+        .card{
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding:14px 14px 16px;
+            margin-bottom:14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 24px #7928ca33;
+        }
+        .sub-header{
+            color:#00e5ff;
+            text-shadow:0 0 8px #00e5ff88;
+            font-weight:500;
+            font-size:14px;
+            margin-bottom:12px;
+        }
+        .row{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:8px 2px;
+        }
+        .row-title{
+            color:#ffffff;
+            font-size:15px;
+        }
+        .row-desc{
+            color:#a9a9b8;
+            font-size:12px;
+            margin-top:3px;
+            line-height:1.5;
+        }
+        .row-value{
+            color:#00e5ff;
+            text-shadow:0 0 6px #00e5ff66;
+            font-size:14px;
+            min-width:48px;
+            text-align:right;
+        }
+        .divider{
+            height:1px;
+            background:rgba(255,255,255,0.1);
+            margin:6px 2px;
+        }
+        input[type=range]{
+            -webkit-appearance:none;
+            width:100%;
+            height:26px;
+            background:transparent;
+            margin-top:8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track{
+            height:6px;
+            border-radius:6px;
+            background: linear-gradient(90deg,#7928ca,#ff0080,#00c6ff);
+            box-shadow:0 0 12px #ff008055;
+        }
+        input[type=range]::-webkit-slider-thumb{
+            -webkit-appearance:none;
+            width:20px;
+            height:20px;
+            margin-top:-7px;
+            border-radius:50%;
+            background:#fff;
+            box-shadow:0 0 12px #00e5ffcc;
+            cursor:pointer;
+        }
+        input[type=range]::-moz-range-track{
+            height:6px;
+            border-radius:6px;
+            background: linear-gradient(90deg,#7928ca,#ff0080,#00c6ff);
+        }
+        input[type=range]::-moz-range-thumb{
+            width:20px;
+            height:20px;
+            border:none;
+            border-radius:50%;
+            background:#fff;
+            box-shadow:0 0 12px #00e5ffcc;
+            cursor:pointer;
+        }
+        .toggle{
+            width:48px;
+            height:26px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.16);
+            position:relative;
+            cursor:pointer;
+            transition:all 0.25s ease;
+            flex:0 0 auto;
+        }
+        .toggle::after{
+            content:"";
+            position:absolute;
+            top:3px;
+            left:3px;
+            width:20px;
+            height:20px;
+            border-radius:50%;
+            background:#fff;
+            transition:all 0.25s ease;
+        }
+        .toggle.on{
+            background: linear-gradient(90deg,#7928ca,#00c6ff);
+            box-shadow:0 0 14px #00c6ff88;
+        }
+        .toggle.on::after{
+            left:25px;
+        }
+        .btn-row{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-top:10px;
+        }
+        .btn{
+            flex:1 1 46%;
+            padding:11px 8px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.16);
+            background:rgba(255,255,255,0.06);
+            color:#ffffff;
+            font-size:14px;
+            cursor:pointer;
+            transition:all 0.25s ease;
+        }
+        .btn:hover{
+            background:rgba(255,255,255,0.12);
+            box-shadow:0 0 14px #ff008066,0 0 26px #00c6ff44;
+        }
+        .btn.active{
+            background: linear-gradient(90deg,#7928ca,#00c6ff);
+            border-color:transparent;
+            box-shadow:0 0 16px #00c6ff88;
+        }
+        .text-input, select{
+            width:100%;
+            margin-top:10px;
+            padding:11px 12px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.16);
+            background:rgba(0,0,0,0.28);
+            color:#fff;
+            font-size:14px;
+            outline:none;
+        }
+        .text-input:focus{
+            border-color:#00c6ff;
+            box-shadow:0 0 14px #00c6ff66;
+        }
+        .hint{
+            color:#8f8fa3;
+            font-size:12px;
+            margin-top:8px;
+            line-height:1.6;
+            word-break:break-all;
+        }
+        .toast{
+            position:fixed;
+            left:50%;
+            bottom:38px;
+            transform:translateX(-50%) translateY(10px);
+            padding:10px 18px;
+            border-radius:20px;
+            background:rgba(0,0,0,0.82);
+            color:#fff;
+            font-size:13px;
+            border:1px solid rgba(0,229,255,0.4);
+            box-shadow:0 0 16px #00c6ff55;
+            opacity:0;
+            pointer-events:none;
+            transition:all 0.25s ease;
+            z-index:99;
+        }
+        .toast.show{
+            opacity:1;
+            transform:translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="appbar-fixed">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <div class="title-text">显示</div>
+    </div>
+    <div class="wrap">
+        <div class="card">
+            <div class="sub-header">亮度</div>
+            <div class="row">
+                <div class="row-title">屏幕亮度</div>
+                <div class="row-value"><span id="brightVal">80</span>%</div>
+            </div>
+            <input type="range" min="10" max="100" step="1" value="80" id="brightRange">
+            <div class="divider"></div>
+            <div class="row">
+                <div>
+                    <div class="row-title">自动亮度</div>
+                    <div class="row-desc">跟随环境光自动调整（记录开关状态）</div>
+                </div>
+                <div class="toggle" id="tAuto" onclick="toggleAuto()"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="sub-header">外观</div>
+            <div class="row">
+                <div>
+                    <div class="row-title">深色主题</div>
+                    <div class="row-desc">切换桌面与状态栏的深色样式</div>
+                </div>
+                <div class="toggle" id="tDark" onclick="toggleDark()"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+                <div>
+                    <div class="row-title">灰度（单色）</div>
+                    <div class="row-desc">整机界面转为黑白</div>
+                </div>
+                <div class="toggle" id="tGray" onclick="toggleGray()"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+                <div>
+                    <div class="row-title">护眼模式</div>
+                    <div class="row-desc">降低蓝光，画面偏暖</div>
+                </div>
+                <div class="toggle" id="tEye" onclick="toggleEye()"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="sub-header">壁纸</div>
+            <div class="btn-row">
+                <button class="btn" id="btnGradient" onclick="useGradient()">动态渐变</button>
+                <button class="btn" id="btnLocal" onclick="useLocalWall()">默认壁纸</button>
+            </div>
+            <input type="text" class="text-input" id="wallUrl" placeholder="粘贴图片网址，例如 https://.../a.jpg">
+            <div class="btn-row">
+                <button class="btn" onclick="useUrlWall()">应用网址</button>
+                <button class="btn" onclick="pickFileWall()">选本地图片</button>
+            </div>
+            <input type="file" accept="image/*" id="wallFile" style="display:none" onchange="onFileWall(this)">
+            <div class="hint" id="wallHint">当前：跟随桌面设置</div>
+        </div>
+
+        <div class="card">
+            <div class="sub-header">屏幕</div>
+            <div class="row">
+                <div>
+                    <div class="row-title">屏幕超时</div>
+                    <div class="row-desc">无操作后多久自动熄屏</div>
+                </div>
+            </div>
+            <select id="timeoutSel" onchange="onTimeout(this.value)">
+                <option value="15">15 秒</option>
+                <option value="30">30 秒</option>
+                <option value="60">1 分钟</option>
+                <option value="120">2 分钟</option>
+                <option value="300">5 分钟</option>
+                <option value="0">永不熄屏</option>
+            </select>
+            <div class="divider"></div>
+            <div class="row">
+                <div class="row-title">字体大小</div>
+                <div class="row-value"><span id="fsVal">100</span>%</div>
+            </div>
+            <input type="range" min="80" max="130" step="5" value="100" id="fsRange">
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        function gebi(id) {
+            return document.getElementById(id);
+        }
+        var LS = {
+            bright: "brightnessValue",
+            autoBright: "autoBright",
+            dark: "darkTheme",
+            gray: "grayScale",
+            eye: "eyeCare",
+            wall: "wallpaperUrl",
+            timeout: "screenTimeout",
+            fontSize: "fontSize"
+        };
+        var LOCAL_WALLPAPER = "images/wallpaper.jpg";
+
+        // 【统一返回逻辑】
+        function goBack(){
+            if(window.parent !== window){
+                parent.postMessage(JSON.stringify({type:"backPage"}),"*");
+            }else if(history.length > 1){
+                history.back();
+            }else{
+                location.href = "index.html";
+            }
+        }
+        window.addEventListener('popstate', function(e){
+            e.preventDefault();
+            goBack();
+            history.pushState(null, null, location.href);
+        });
+        history.pushState(null, null, location.href);
+
+        // 通知桌面按 localStorage 重新应用显示设置
+        function notifyDesktop(){
+            if(window.parent !== window){
+                parent.postMessage(JSON.stringify({type:"refreshDisplay"}),"*");
+            }
+        }
+        var toastTimer = null;
+        function toast(msg){
+            var el = gebi("toast");
+            el.innerText = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1600);
+        }
+
+        function readBool(key, defVal){
+            var v = localStorage.getItem(key);
+            if(v === null) return defVal;
+            return v === "true";
+        }
+        function setToggle(id, on){
+            var el = gebi(id);
+            if(!el) return;
+            if(on) el.classList.add("on"); else el.classList.remove("on");
+        }
+        function clamp(v, min, max){
+            v = Number(v);
+            if(isNaN(v)) v = max;
+            return Math.max(min, Math.min(max, v));
+        }
+
+        // 亮度
+        function applyBright(v){
+            v = clamp(v, 10, 100);
+            gebi("brightVal").innerText = v;
+            gebi("brightRange").value = v;
+            localStorage.setItem(LS.bright, v);
+            notifyDesktop();
+        }
+        gebi("brightRange").oninput = function(){ applyBright(this.value); };
+        gebi("brightRange").onchange = function(){ applyBright(this.value); };
+
+        // 自动亮度
+        function toggleAuto(){
+            var on = !readBool(LS.autoBright, false);
+            localStorage.setItem(LS.autoBright, String(on));
+            setToggle("tAuto", on);
+            notifyDesktop();
+        }
+
+        // 深色主题
+        function toggleDark(){
+            var on = !readBool(LS.dark, true);
+            localStorage.setItem(LS.dark, String(on));
+            setToggle("tDark", on);
+            notifyDesktop();
+        }
+
+        // 灰度
+        function toggleGray(){
+            var on = !readBool(LS.gray, false);
+            localStorage.setItem(LS.gray, String(on));
+            setToggle("tGray", on);
+            notifyDesktop();
+        }
+
+        // 护眼
+        function toggleEye(){
+            var on = !readBool(LS.eye, false);
+            localStorage.setItem(LS.eye, String(on));
+            setToggle("tEye", on);
+            notifyDesktop();
+        }
+
+        // 壁纸
+        function markWallBtn(url){
+            var cur = localStorage.getItem(LS.wall);
+            gebi("btnGradient").classList.toggle("active", !cur);
+            gebi("btnLocal").classList.toggle("active", cur === LOCAL_WALLPAPER);
+            if(!cur){
+                gebi("wallHint").innerText = "当前：动态渐变壁纸";
+            }else if(cur === LOCAL_WALLPAPER){
+                gebi("wallHint").innerText = "当前：默认壁纸 images/wallpaper.jpg";
+            }else if(cur.indexOf("data:") === 0){
+                gebi("wallHint").innerText = "当前：本地图片（已压缩保存）";
+            }else{
+                gebi("wallHint").innerText = "当前：" + cur;
+            }
+        }
+        function useGradient(){
+            localStorage.removeItem(LS.wall);
+            markWallBtn();
+            notifyDesktop();
+            toast("已切换为动态渐变壁纸");
+        }
+        function useLocalWall(){
+            localStorage.setItem(LS.wall, LOCAL_WALLPAPER);
+            markWallBtn();
+            notifyDesktop();
+            toast("已应用默认壁纸");
+        }
+        function useUrlWall(){
+            var url = (gebi("wallUrl").value || "").trim();
+            if(!url){
+                toast("请先粘贴图片网址");
+                return;
+            }
+            if(!/^https?:\/\//i.test(url) && !/^\.?\//.test(url)){
+                toast("网址需要以 http:// 或 https:// 开头");
+                return;
+            }
+            localStorage.setItem(LS.wall, url);
+            markWallBtn();
+            notifyDesktop();
+            toast("壁纸已应用");
+        }
+        function pickFileWall(){
+            gebi("wallFile").click();
+        }
+        // 本地图片先压到宽 1080 的 JPEG，避免超出 localStorage 容量
+        function onFileWall(input){
+            var file = input.files && input.files[0];
+            if(!file) return;
+            if(file.type.indexOf("image") !== 0){
+                toast("请选择图片文件");
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function(ev){
+                var img = new Image();
+                img.onload = function(){
+                    var maxW = 1080;
+                    var w = img.naturalWidth || img.width;
+                    var h = img.naturalHeight || img.height;
+                    if(w > maxW){
+                        h = Math.round(h * maxW / w);
+                        w = maxW;
+                    }
+                    var canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    var ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    var dataUrl = "";
+                    try{
+                        dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    }catch(e){
+                        toast("图片读取失败，请换一张");
+                        input.value = "";
+                        return;
+                    }
+                    try{
+                        localStorage.setItem(LS.wall, dataUrl);
+                        markWallBtn();
+                        notifyDesktop();
+                        toast("本地壁纸已应用");
+                    }catch(e){
+                        toast("图片太大，建议改用图片网址");
+                    }
+                    input.value = "";
+                };
+                img.onerror = function(){
+                    toast("图片解析失败，请换一张");
+                    input.value = "";
+                };
+                img.src = ev.target.result;
+            };
+            reader.onerror = function(){
+                toast("文件读取失败");
+                input.value = "";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 屏幕超时
+        function onTimeout(v){
+            localStorage.setItem(LS.timeout, String(v));
+            notifyDesktop();
+            toast("屏幕超时已设为 " + (v === "0" ? "永不熄屏" : v + " 秒"));
+        }
+
+        // 字体大小
+        function applyFont(v){
+            v = clamp(v, 80, 130);
+            gebi("fsVal").innerText = v;
+            gebi("fsRange").value = v;
+            localStorage.setItem(LS.fontSize, String(v));
+            notifyDesktop();
+        }
+        gebi("fsRange").oninput = function(){ applyFont(this.value); };
+        gebi("fsRange").onchange = function(){ applyFont(this.value); };
+
+        // 初始化：全部从 localStorage 读，没有就用桌面默认值
+        window.onload = function(){
+            var b = localStorage.getItem(LS.bright);
+            b = (b === null) ? 80 : clamp(b, 10, 100);
+            gebi("brightVal").innerText = b;
+            gebi("brightRange").value = b;
+
+            setToggle("tAuto", readBool(LS.autoBright, false));
+            setToggle("tDark", readBool(LS.dark, true));
+            setToggle("tGray", readBool(LS.gray, false));
+            setToggle("tEye", readBool(LS.eye, false));
+
+            var t = localStorage.getItem(LS.timeout) || "30";
+            var sel = gebi("timeoutSel");
+            var found = false;
+            for(var i = 0; i < sel.options.length; i++){
+                if(sel.options[i].value === t){ sel.selectedIndex = i; found = true; break; }
+            }
+            if(!found){ sel.value = "30"; }
+
+            var fs = localStorage.getItem(LS.fontSize) || "100";
+            fs = clamp(fs, 80, 130);
+            gebi("fsVal").innerText = fs;
+            gebi("fsRange").value = fs;
+
+            var curWall = localStorage.getItem(LS.wall);
+            if(curWall && curWall.indexOf("data:") !== 0 && curWall.indexOf("http") !== 0){
+                gebi("wallUrl").value = curWall;
+            }
+            markWallBtn();
+        };
+    </script>
+</body>
+</html>
