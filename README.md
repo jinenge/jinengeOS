@@ -4,6 +4,7 @@
 
 - 在线预览：<https://jinenge.us.kg>
 - 当前版本：**3.3**
+- 客户端下载：[下载中心](https://jinenge.us.kg/update.html) —— 安卓 `JinengeOS-3.3.apk`（4.8 MB / build 18）、Windows 电脑版 `JinengeOS-3.3-Windows.zip`（151 MB / 绿色免安装），均在 [Releases](https://github.com/jinenge/jinengeOS/releases/tag/v3.3) 里
 - 许可协议：AGPL-3.0
 - 桌面与子页之间全靠 `postMessage` 通信（`switchActivity` / `backPage` / `addApp` / `removeApp` / `devConfig` / `refreshDisplay`），所以要用 `http://` 或 `https://` 打开；直接双击 `file://` 打开会丢掉这部分通信。
 
@@ -19,7 +20,7 @@
 | `LocalNote.html` | 本地笔记 |
 | `calendar.html` / `contacts.html` / `phone.html` / `mms.html` / `msgChat.html` | 日历、通讯录、拨号、短信、会话页 |
 | `Settings.html` + `Settings-*.html` | 设置主页与子页：显示、应用、电池、开发者选项、关于设备 |
-| `update.html` | 客户端更新页（下载入口） |
+| `update.html` | 客户端下载中心：安卓 APK 与 Windows 电脑版双端入口，按钮直连 Releases 资产 |
 | `voice/` | 报时语音包（24 段整点 + 1 段提示音） |
 | `images/` | 壁纸等图片资源 |
 | `图标/`、`工具箱/` | 站点侧中文资源目录（桌面里的小游戏、其他云盘、公共留言板入口指向这里） |
@@ -43,57 +44,62 @@
 - **新增 `voice/`** 整点 / 半点报时语音包。
 - **更新 `FileManager.html`**（下载管理）、`ToolBox.html`、`AppStore.html`。
 - **设置子页统一用普通连字符命名**（`Settings-Apps.html`、`Settings-Battery.html`、`Settings-DevOptions.html`、`Settings-AboutDevice.html`、`Settings-Display.html`），与 3.3 的 `Settings.html` 引用一致。
+- **客户端双端发布**：安卓 APK 升到 build 18（内置新的显示设置页）；新增 **Windows 电脑版**（Electron 桌面客户端，绿色免安装，与安卓同版本 3.3，下载文件自动落到「下载\进恩哥系统」）。
+- **`update.html` 重做**：从 3.1 单端更新页改写成「一套桌面，两种入口」的双端下载中心，安卓红色卡 / Windows 青色卡并排，含版本号、体积、系统要求、安装方式、安装步骤与注意条款，按钮直连 Releases 资产。
 
 ## 版本记录
 
-- **3.3**：重写桌面、新增显示设置页、工具箱小应用、报时语音包、下载管理。
+- **3.3**：重写桌面、新增显示设置页、工具箱小应用、报时语音包、下载管理；同时发布安卓（build 18）与 Windows 电脑版双端客户端，下载页改为双端入口。
 - **3.1**：新版 UI 界面与桌面图标、通知栏、第三方软件卸载、亮度调节，更新拨号 / 通讯录 / 短信。
 - **3.0**：首版，用 HTML + PHP 把网站做成 Android 风格桌面，功能以快捷方式为主。
 
 ---
 
-# 进恩哥系统客户端更新（`update.html`）
-> 页面地址：https://jinenge.us.kg/favicon.png
-> 页面标题：进恩哥系统客户端更新
+# 客户端下载中心（`update.html`，3.3 双端版）
+> 页面地址：https://jinenge.us.kg/update.html
+> 页面标题：进恩哥系统 · 客户端下载中心
 
 ## 界面信息
-- 背景：冷深蓝渐变 `#08081a → #0c0c2c → #060622`
-- 标题文字：进恩哥系统客户端更新通道
-- 图标：盾牌对勾图标
-- 卡片样式：毛玻璃半透明卡片，圆角 20px
-- Logo：https://jinenge.us.kg/%E5%9B%BE%E6%A0%87/logo.png
+- 背景：深黑红底 + 两个径向光晕（红 `--red` / 青 `--cyan`）
+- 主视觉标题：一套桌面，两种入口
+- 右上角：`V3.3` 圆角胶囊徽标
+- 卡片样式：毛玻璃半透明卡片，圆角 20px；安卓卡红橙、Windows 卡青蓝
+- Logo：https://jinenge.us.kg/图标/logo.png
 
-## 📦 进恩哥系统 V3.1（当前 `update.html` 的内容）
-**更新内容：**
-1. 更新：新版 UI 系统界面
-2. 更新：桌面图标新版
-3. 新增：通知栏功能
-4. 新增：第三方软件功能卸载
-5. 新增：亮度调节功能
-6. 更新：拨号，通讯录，短信功能
+## 📦 进恩哥系统 V3.3（当前 `update.html` 的内容）
 
-> 连续点击版本号 3.0 开启开发者模式
-> 更新时间：2026 年 11 月 21 日
+**版式顺序：** 顶栏（返回键 + Logo + `V3.3` 徽标）→ 主视觉「一套桌面，两种入口」→ 安卓 / Windows 双卡片 → V3.3 更新内容 → 双端安装说明 → 注意条款 → 页脚（站点首页 + 全部版本 / 历史版本）。
 
-✅ 下载地址：`（https://github.com/jinenge/jinengeOS/releases/）下载客户端`
+**两张卡片字段一致：**
+
+| 平台 | 版本号 | 体积 | 系统要求 | 安装方式 | 下载按钮 |
+| --- | --- | --- | --- | --- | --- |
+| 安卓版 APP | 3.3（build 18） | 4.8 MB | Android 6.0 及以上 | 直接安装 APK | 直连 `JinengeOS-3.3.apk` |
+| Windows 电脑版 | 3.3（3.3.0.0） | 151 MB | Win 10 / 11 64 位 | 解压后运行 `进恩哥系统.exe` | 直连 `JinengeOS-3.3-Windows.zip` |
+
+> 桌面连点版本号 `3.0` 三次开启开发者模式
+> 更新时间：2027 年 1 月 1 日
+
+✅ 下载地址：按钮直连 Releases 资产（`https://github.com/jinenge/jinengeOS/releases/download/v3.3/…`）。仓库里不放 151 MB 的客户端包，避免撞上 GitHub 单文件 100 MB 的限制。
 
 ---
 ## ⚠️ 注意
-该应用仅对安卓系统开发，iOS 版本暂时不做开发，本应用没对各大应用商店上架，仅供学习参考使用，请于 24 小时内从您的设备中进行删除 / 卸载操作，感谢您的支持！
+该应用仅对安卓与 Windows 平台开发，iOS 版本暂时不做开发，本应用没对各大应用商店上架，仅供学习参考使用，请于 24 小时内从您的设备中进行删除 / 卸载操作，感谢您的支持！
 
 ---
 ## 🧩 页面 JS 逻辑说明
-1. 下载计数：使用 `localStorage` 键名 `jinenge_download_click_count`，点击下载自增计数，页面不显示数字
+1. 下载计数：安卓用 `localStorage` 键名 `jinenge_download_click_count`、电脑版用 `jinenge_pc_download_click_count`，点击对应按钮自增，页面不显示数字
 2. 返回按钮 `goBack()`：向父页面发送 `postMessage` 消息 `{"type":"backPage"}`
 3. 拦截浏览器物理返回键（popstate），触发自定义返回事件
-4. 下载跳转函数 `go(path)`：先计数，再跳转链接
+4. 下载按钮不再走 `go(path)`：`<a class="dl">` 直接指向 Releases 直链，`onclick` 只负责计数，下载交回浏览器
 
 ---
 ## 样式要点（备忘）
-- 标题渐变文字：`#88ccff` → `#b39dff`
-- 按钮渐变：`#5c2fc2` → `#0099cc`
-- 提示框边框：红色半透边框，警告文字红色
-- 适配：移动端竖屏自适应，最大宽度 640px 居中
+- 背景：深黑红底 + 两个径向光晕（装饰球用 `--red` / `--cyan`）
+- 平台主色：安卓红橙渐变、Windows 青蓝渐变；卡片图标底与下载按钮同色
+- 标签色：`新增` 绿、`更新` 红、`修复` 黄
+- 提示框：红色半透明边框，警告文字红色
+- 适配：移动端竖屏自适应，最大宽度 640px 居中；380px 以下收紧标题字号与卡片内边距
 
 ## 声明
 本项目仅用于学习与技术交流，不上架任何应用商店。第三方图标、音频等资源版权归原作者所有，如有侵权请联系删除。使用产生的任何后果由使用者自行承担。

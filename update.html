@@ -1,194 +1,361 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="https://jinenge.us.kg/favicon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>进恩哥系统客户端更新</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scrollbar-width: thin;
-        }
-        body {
-            /* 统一冷深蓝无发黄渐变背景 */
-            background: linear-gradient(140deg, #08081a 0%, #0c0c2c 50%, #060622 100%);
-            min-height: 100vh;
-            padding: 20px 12px;
-            font-family: system-ui, sans-serif;
-        }
-        .container {
-            max-width: 640px;
-            margin: 0 auto;
-        }
-        /* 返回按钮 */
-        .header-back{
-            display:flex;
-            align-items:center;
-            margin-bottom:20px;
-        }
-        .back-btn{
-            color:#88ccff;
-            font-size:24px;
-            cursor:pointer;
-            padding:4px 8px;
-        }
-        /* 顶部标题区域 */
-        .title-wrap {
-            text-align: center;
-            margin-bottom: 30px;
-            flex:1;
-        }
-        /* 替换刺眼七彩文字为柔和渐变，低饱和冷色 */
-        #nr {
-            font-size: 18px;
-            font-weight: 600;
-            background: linear-gradient(90deg, #88ccff, #b39dff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .title-wrap i {
-            color: #0099cc !important;
-            margin-right: 6px;
-        }
-        /* 更新卡片 */
-        .item {
-            background: rgba(30, 30, 60, 0.35);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 0 16px rgba(92, 47, 194, 0.15);
-        }
-        .item img {
-            width: 90px;
-            height: 90px;
-            display: block;
-            margin: 0 auto 16px;
-            border-radius: 12px;
-        }
-        .filename h2 {
-            color: #ffffff;
-            text-align: center;
-            margin-bottom: 16px;
-            font-size: 22px;
-        }
-        .filedata {
-            color: #e8edff;
-            line-height: 1.8;
-            font-size: 15px;
-            margin: 6px 0;
-        }
-        .filedata span:first-child {
-            color: #99ddff;
-            font-weight: 500;
-        }
-        /* 下载按钮 */
-        .btn {
-            text-align: center;
-            margin-top: 24px;
-        }
-        .btn button {
-            padding: 10px 32px;
-            border: none;
-            border-radius: 32px;
-            font-size: 16px;
-            font-weight: 500;
-            color: #fff;
-            background: linear-gradient(90deg, #5c2fc2, #0099cc);
-            cursor: pointer;
-            transition: 0.25s ease;
-        }
-        .btn button:hover {
-            opacity: 0.85;
-            transform: scale(1.02);
-        }
-        /* 底部提示框 */
-        fieldset {
-            margin-top: 30px;
-            border: 1px solid rgba(231, 29, 54, 0.4);
-            border-radius: 12px;
-            padding: 14px;
-        }
-        legend {
-            color: #ff7a8c;
-            font-weight: 500;
-            padding: 0 8px;
-        }
-        fieldset font {
-            color: #e8edff;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-    </style>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="https://jinenge.us.kg/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<title>进恩哥系统 · 客户端下载中心</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    :root{
+        --red:#ff4d5e;
+        --red-soft:rgba(255,77,94,.13);
+        --cyan:#3ee6c8;
+        --cyan-soft:rgba(62,230,200,.12);
+        --txt:#e9edf5;
+        --muted:#8d95a8;
+        --line:rgba(255,255,255,.075);
+        --card:rgba(18,18,24,.72);
+    }
+    html{scrollbar-width:thin;scrollbar-color:#2a2a36 transparent}
+    body{
+        min-height:100vh;
+        background:var(--bg,#07070a);
+        background-color:#07070a;
+        color:var(--txt);
+        font-family:system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+        padding:0 14px 40px;
+        overflow-x:hidden;
+        position:relative;
+    }
+    /* 背景光斑 */
+    .glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+    .glow-a{width:420px;height:420px;top:-160px;left:-120px;background:radial-gradient(circle,rgba(255,77,94,.30),transparent 70%)}
+    .glow-b{width:460px;height:460px;top:120px;right:-180px;background:radial-gradient(circle,rgba(62,230,200,.22),transparent 70%)}
+    /* 细网格 */
+    body::before{
+        content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+        background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+                         linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+        background-size:46px 46px;
+        -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+        mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+    }
+    .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto}
+
+    /* ---------- 顶栏 ---------- */
+    .topbar{display:flex;align-items:center;gap:12px;padding:18px 2px 6px}
+    .back{
+        width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
+        border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+        color:#cfd6e4;font-size:18px;line-height:1;cursor:pointer;transition:.2s;
+    }
+    .back:active{transform:scale(.94);background:rgba(255,255,255,.08)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .brand img{
+        width:34px;height:34px;border-radius:10px;object-fit:cover;
+        border:1px solid rgba(255,255,255,.12);background:#101018;
+    }
+    .brand-txt{min-width:0}
+    .brand-txt b{display:block;font-size:15px;font-weight:600;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-txt small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ver-chip{
+        flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:.6px;
+        padding:5px 10px;border-radius:20px;color:var(--cyan);
+        border:1px solid rgba(62,230,200,.32);background:var(--cyan-soft);
+    }
+
+    /* ---------- 主标题 ---------- */
+    .hero{padding:22px 4px 24px;text-align:center}
+    .hero h1{
+        font-size:30px;line-height:1.24;font-weight:700;letter-spacing:-.4px;
+        background:linear-gradient(96deg,#fff 20%,#ffc2c8 52%,#8ff5e4 92%);
+        -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+        filter:drop-shadow(0 0 22px rgba(255,77,94,.18));
+    }
+    .hero p{color:var(--muted);font-size:13.5px;line-height:1.75;margin-top:10px}
+    .hero em{font-style:normal;color:var(--red);font-weight:600;white-space:nowrap}
+    .hero .meta{
+        display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+        margin-top:16px;font-size:11px;color:#98a2b6;
+    }
+    .hero .meta span{
+        padding:3px 9px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);white-space:nowrap;
+    }
+    .hero .meta i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-right:6px;vertical-align:1px;box-shadow:0 0 8px var(--cyan)}
+
+    /* ---------- 下载卡片 ---------- */
+    .cards{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+    .card{
+        position:relative;overflow:hidden;
+        background:var(--card);
+        border:1px solid var(--line);border-radius:20px;
+        padding:20px 18px 18px;
+        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        transition:transform .25s,border-color .25s,box-shadow .25s;
+    }
+    .card::after{
+        content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+        background:radial-gradient(120% 90% at 50% -30%,var(--tint,transparent),transparent 62%);
+        opacity:.85;
+    }
+    .card:hover{transform:translateY(-3px)}
+    .card-android{--tint:rgba(255,77,94,.16)}
+    .card-android:hover{border-color:rgba(255,77,94,.42);box-shadow:0 16px 44px -18px rgba(255,77,94,.55)}
+    .card-pc{--tint:rgba(62,230,200,.14)}
+    .card-pc:hover{border-color:rgba(62,230,200,.42);box-shadow:0 16px 44px -18px rgba(62,230,200,.45)}
+
+    .card-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .plat-icon{
+        width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+        display:flex;align-items:center;justify-content:center;
+    }
+    .card-android .plat-icon{background:var(--red-soft);border:1px solid rgba(255,77,94,.3);box-shadow:0 0 22px -6px rgba(255,77,94,.7)}
+    .card-pc .plat-icon{background:var(--cyan-soft);border:1px solid rgba(62,230,200,.3);box-shadow:0 0 22px -6px rgba(62,230,200,.6)}
+    .plat-icon svg{width:24px;height:24px}
+    .card-android .plat-icon svg{fill:var(--red)}
+    .card-pc .plat-icon svg{fill:var(--cyan)}
+    .plat-name{font-size:16px;font-weight:600;letter-spacing:.3px}
+    .plat-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+    .specs{position:relative;z-index:1;display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:16px}
+    .spec{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.055);font-size:12.5px}
+    .spec dt{color:#8a93a7}
+    .spec dd{color:#dfe5f0;font-weight:500}
+    .spec dd b{color:#fff}
+
+    .dl{
+        position:relative;z-index:1;
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        width:100%;padding:13px 16px;border-radius:14px;
+        font-size:14.5px;font-weight:600;letter-spacing:.4px;color:#fff;
+        text-decoration:none;transition:.22s;
+    }
+    .dl svg{width:16px;height:16px;fill:#fff;opacity:.92}
+    .card-android .dl{background:linear-gradient(96deg,#ff3d52,#ff8464);box-shadow:0 12px 30px -14px rgba(255,61,82,.9)}
+    .card-pc .dl{background:linear-gradient(96deg,#22c4aa,#37d0ff);box-shadow:0 12px 30px -14px rgba(34,196,170,.85);color:#04201c}
+    .card-pc .dl svg{fill:#04201c}
+    .dl:active{transform:scale(.98)}
+
+    .hint{position:relative;z-index:1;margin-top:10px;font-size:11.5px;line-height:1.6;color:#7f8899;text-align:center;word-break:break-word}
+
+    /* ---------- 更新日志 ---------- */
+    .panel{
+        margin-top:22px;padding:20px 18px;border-radius:20px;
+        border:1px solid var(--line);background:rgba(15,15,21,.6);
+    }
+    .panel-h{display:flex;align-items:center;gap:9px;margin-bottom:15px}
+    .panel-h s{width:3px;height:16px;border-radius:3px;background:linear-gradient(180deg,var(--red),var(--cyan));text-decoration:none}
+    .panel-h b{font-size:14.5px;font-weight:600;letter-spacing:.4px}
+    .panel-h u{margin-left:auto;text-decoration:none;font-size:11.5px;color:var(--muted)}
+    .log{list-style:none;display:grid;gap:9px}
+    .log li{display:flex;gap:10px;font-size:13px;line-height:1.65;color:#d2d9e6}
+    .log .tag{
+        flex:0 0 auto;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;margin-top:2px;
+        letter-spacing:.4px;height:19px;line-height:15px;
+    }
+    .tag.new{color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(62,230,200,.28)}
+    .tag.up{color:var(--red);background:var(--red-soft);border:1px solid rgba(255,77,94,.28)}
+    .tag.fix{color:#ffc861;background:rgba(255,200,97,.12);border:1px solid rgba(255,200,97,.28)}
+
+    /* ---------- 使用步骤 ---------- */
+    .steps{display:grid;gap:10px}
+    .g-title{
+        display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:1.2px;
+        color:#7f8899;margin-bottom:1px;
+    }
+    .g-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.13),transparent)}
+    .step{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.65;color:#cfd6e4}
+    .step .no{
+        flex:0 0 21px;height:21px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+        font-size:11.5px;font-weight:700;color:#0a0c12;background:linear-gradient(140deg,#ff8a9a,#ffcf5e);
+    }
+    .step b{color:#fff;font-weight:600}
+    .step code{
+        font-family:ui-monospace,Consolas,monospace;font-size:12px;
+        padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.07);color:#ffe08a;
+    }
+
+    /* ---------- 免责 ---------- */
+    .notice{
+        margin-top:22px;padding:16px 16px 14px;border-radius:16px;
+        border:1px solid rgba(255,77,94,.34);
+        background:linear-gradient(180deg,rgba(255,77,94,.09),rgba(255,77,94,.02));
+        display:flex;gap:12px;
+    }
+    .notice svg{width:18px;height:18px;flex:0 0 18px;fill:#ff7a8c;margin-top:1px}
+    .notice-t{font-size:12.5px;line-height:1.75;color:#dfc9cd}
+    .notice-t b{display:block;font-size:13px;color:#ff9aa8;margin-bottom:4px;letter-spacing:.4px}
+
+    footer{margin-top:26px;text-align:center;font-size:11.5px;color:#5f6879;line-height:1.9}
+    footer a{color:#7d8798;text-decoration:none}
+    footer .line{width:34px;height:2px;border-radius:2px;margin:0 auto 12px;background:linear-gradient(90deg,var(--red),var(--cyan))}
+    @media (max-width:380px){
+        .hero h1{font-size:26px}
+        .card{padding:18px 15px 16px}
+    }
+</style>
 </head>
 <body>
-    <div class="container">
-        <!--返回+标题-->
-        <div class="header-back">
-            <span class="back-btn" onclick="goBack()">←</span>
-            <div class="title-wrap">
-                <i class="fa-solid fa-shield-check" style="color:#0099cc;"></i>
-                <span id="nr">进恩哥系统客户端更新通道</span>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<main class="wrap">
+    <!-- 顶栏 -->
+    <div class="topbar">
+        <button class="back" type="button" onclick="goBack()" aria-label="返回">←</button>
+        <div class="brand">
+            <img src="https://jinenge.us.kg/图标/logo.png" alt="进恩哥系统">
+            <div class="brand-txt">
+                <b>进恩哥系统</b>
+                <small>客户端下载中心 · 手机 &amp; 电脑</small>
             </div>
         </div>
-        <div class="item">
-            <img src="https://jinenge.us.kg/图标/logo.png" />
-            <div class="filename">
-                <h2>进恩哥系统 V3.1</h2>
-                <div class="filedata"> <span>更新内容：</span></div>
-                <div class="filedata"> <span>1、更新：新版UI系统界面</span></div>
-                <div class="filedata"> <span>2、更新：桌面图标新版</span></div>
-                <div class="filedata"> <span>3、新增：通知栏功能</span></div>
-                <div class="filedata"> <span>4、新增：第三方软件功能卸载</span></div>
-                <div class="filedata"> <span>5、新增：亮度调节功能</span></div>
-                <div class="filedata"> <span>6、更新：拨号，通讯录，短信功能</span></div>
-                <div class="filedata"> <span>连续点击版本号3.0开启开发者模式</span></div>
-                <div class="filedata"> <span>2026年11月21日更新</span>
+        <span class="ver-chip">V3.3</span>
+    </div>
+
+    <!-- 标题 -->
+    <section class="hero">
+        <h1>一套桌面，两种入口</h1>
+        <p>刷机固件、音乐、软件都在这里。<em>安卓手机</em>与 <em>Windows 电脑</em>各自一个客户端，功能一致，下载直连。</p>
+        <div class="meta">
+            <span><i></i>2027 年 1 月 1 日更新</span>
+            <span>双端同版本 3.3</span>
+            <span>无需应用商店</span>
+        </div>
+    </section>
+
+    <!-- 双端下载 -->
+    <section class="cards">
+        <!-- 安卓 -->
+        <article class="card card-android">
+            <div class="card-top">
+                <div class="plat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9zm-2.5 0A1.5 1.5 0 0 1 5 10.5v5a1.5 1.5 0 0 1-3 0v-5A1.5 1.5 0 0 1 3.5 9zm17 0a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-3 0v-5A1.5 1.5 0 0 1 20.5 9zM8 7.2C8 5 9.8 3.2 12 3.2S16 5 16 7.2H8zM9.6 5.4a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm4.8 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zM8 20.5h2V22a1 1 0 0 1-2 0v-1.5zm6 0h2V22a1 1 0 0 1-2 0v-1.5z"/></svg>
+                </div>
+                <div>
+                    <div class="plat-name">安卓版 APP</div>
+                    <div class="plat-sub">原生客户端 · 内置浏览器与文件管理</div>
                 </div>
             </div>
-            <div class="btn">
-                <button onclick="go('update/进恩哥系统3.1.apk')">点击下载</button>
+            <dl class="specs">
+                <div class="spec"><dt>版本号</dt><dd><b>3.3</b>（build 18）</dd></div>
+                <div class="spec"><dt>文件大小</dt><dd>4.8 MB</dd></div>
+                <div class="spec"><dt>系统要求</dt><dd>Android 6.0 及以上</dd></div>
+                <div class="spec"><dt>安装方式</dt><dd>直接安装 APK</dd></div>
+            </dl>
+            <a class="dl" href="https://github.com/jinenge/jinengeOS/releases/download/v3.3/JinengeOS-3.3.apk" onclick="count(KEY_APP)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 18h16v2H4v-2z"/></svg>
+                下载安卓版
+            </a>
+            <div class="hint">下载后点击安装，首次打开需同意协议</div>
+        </article>
+
+        <!-- 电脑 -->
+        <article class="card card-pc">
+            <div class="card-top">
+                <div class="plat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg>
+                </div>
+                <div>
+                    <div class="plat-name">Windows 电脑版</div>
+                    <div class="plat-sub">绿色免安装 · 解压双击即用</div>
+                </div>
             </div>
+            <dl class="specs">
+                <div class="spec"><dt>版本号</dt><dd><b>3.3</b>（3.3.0.0）</dd></div>
+                <div class="spec"><dt>文件大小</dt><dd>151 MB</dd></div>
+                <div class="spec"><dt>系统要求</dt><dd>Win 10 / 11 64 位</dd></div>
+                <div class="spec"><dt>安装方式</dt><dd>解压后运行 exe</dd></div>
+            </dl>
+            <a class="dl" href="https://github.com/jinenge/jinengeOS/releases/download/v3.3/JinengeOS-3.3-Windows.zip" onclick="count(KEY_PC)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 18h16v2H4v-2z"/></svg>
+                下载电脑版
+            </a>
+            <div class="hint">若被系统拦截，点「更多信息 → 仍要运行」</div>
+        </article>
+    </section>
+
+    <!-- 更新内容 -->
+    <section class="panel">
+        <div class="panel-h">
+            <s></s><b>V3.3 更新内容</b><u>2027.01.01</u>
         </div>
-        <form>
-            <fieldset>
-                <legend>注意</legend>
-                <font color="#E71D36">该应用仅对安卓系统开发，ios版本暂时不做开发，本应用没对各大应用商店上架，仅供学习参考使用，请于24小时内从您的设备中进行删除/卸载操作，感谢您的支持！</font>
-            </fieldset>
-        </form>
+        <ul class="log">
+            <li><span class="tag new">新增</span><span>Windows 电脑版客户端，与安卓同版本 3.3，绿色免安装</span></li>
+            <li><span class="tag up">更新</span><span>桌面全面重写：新 UI、状态栏、控制中心快捷开关与图标网格</span></li>
+            <li><span class="tag new">新增</span><span>显示设置页：亮度、深色主题、护眼、灰度、壁纸、屏幕超时、字体大小</span></li>
+            <li><span class="tag new">新增</span><span>壁纸可选动态渐变／默认壁纸／图片网址／本地图片（自动压缩后保存在本机）</span></li>
+            <li><span class="tag new">新增</span><span>工具箱四件套：计算器、时钟、指南针、手电筒</span></li>
+            <li><span class="tag new">新增</span><span>整点／半点报时语音包，可在桌面开启</span></li>
+            <li><span class="tag up">更新</span><span>下载管理并入「文件管理」，下载的文件统一落在一个目录里，一眼能找到</span></li>
+            <li><span class="tag fix">修复</span><span>子页面返回直接退出软件的问题，现在统一回到桌面</span></li>
+        </ul>
+    </section>
+
+    <!-- 使用步骤 -->
+    <section class="panel">
+        <div class="panel-h">
+            <s></s><b>安装说明</b><u>30 秒上手</u>
+        </div>
+        <div class="steps">
+            <div class="g-title">安卓手机</div>
+            <div class="step"><span class="no">1</span><span>下载 APK → 点击安装 → 打开后勾选同意隐私政策与用户协议</span></div>
+            <div class="step"><span class="no">2</span><span>若提示「未知来源」，在系统设置里允许该来源安装即可</span></div>
+            <div class="step"><span class="no">3</span><span>桌面连点版本号 <code>3.0</code> 三次可开启开发者模式</span></div>
+        </div>
+        <div class="steps" style="margin-top:16px">
+            <div class="g-title">Windows 电脑</div>
+            <div class="step"><span class="no">1</span><span>下载 ZIP → 右键解压到任意目录（文件夹名随意）</span></div>
+            <div class="step"><span class="no">2</span><span>双击里面的 <code>进恩哥系统.exe</code> 即可运行，无需安装、无需装环境</span></div>
+            <div class="step"><span class="no">3</span><span>快捷键：<code>Alt+←</code> 返回、<code>Alt+Home</code> 主页、<code>F11</code> 全屏</span></div>
+        </div>
+    </section>
+
+    <!-- 注意 -->
+    <div class="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 21h21L12 2zm0 4.6L19.6 19H4.4L12 6.6zM11 10h2v5h-2v-5zm0 6.5h2v2h-2v-2z"/></svg>
+        <div class="notice-t">
+            <b>注意</b>
+            本软件仅对安卓与 Windows 平台开发，iOS 版本暂不提供；未在任何应用商店上架，仅供学习参考使用，请于 24 小时内从您的设备中删除／卸载，感谢支持！
+        </div>
     </div>
-    <script>
-    const STORAGE_KEY = "jinenge_download_click_count";
 
-    //读取计数
-    function getClickCount(){
-        let val = localStorage.getItem(STORAGE_KEY);
-        return val ? Number(val) : 0;
-    }
-    //计数+1
-    function addDownloadClick(){
-        let num = getClickCount() + 1;
-        localStorage.setItem(STORAGE_KEY, String(num));
+    <footer>
+        <div class="line"></div>
+        进恩影音工作室 · 进恩哥系统 3.3<br>
+        <a href="https://jinenge.us.kg" target="_blank" rel="noopener">jinenge.us.kg</a>
+        ·
+        <a href="https://github.com/jinenge/jinengeOS/releases" target="_blank" rel="noopener">全部版本 / 历史版本</a>
+    </footer>
+</main>
+
+<script>
+    var KEY_APP = "jinenge_download_click_count";
+    var KEY_PC  = "jinenge_pc_download_click_count";
+
+    // 点击计数（页面不展示，仅本地统计）
+    function count(key){
+        try{
+            var n = Number(localStorage.getItem(key)) || 0;
+            localStorage.setItem(key, String(n + 1));
+        }catch(e){}
     }
 
-    function go(path) {
-        addDownloadClick(); //点击下载执行计数，页面无展示
-        location.href = path;
-    }
-    // 返回函数，通知父页面
+    // 返回：通知父页面（站内以 iframe 打开时走这里）
     function goBack(){
-        window.parent.postMessage(JSON.stringify({
-            type:"backPage"
-        }),"/");
+        try{
+            window.parent.postMessage(JSON.stringify({ type:"backPage" }), "/");
+        }catch(e){
+            if (history.length > 1) history.back();
+        }
     }
+
     // 劫持物理返回键
-    window.addEventListener("popstate",function(){
-        goBack();
-    });
-    history.pushState(null,null,document.URL);
-    </script>
+    window.addEventListener("popstate", function(){ goBack(); });
+    history.pushState(null, null, document.URL);
+</script>
 </body>
 </html>
